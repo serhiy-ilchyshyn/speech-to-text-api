@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whisper-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: whisper-api
+  template:
+    metadata:
+      labels:
+        app: whisper-api
+    spec:
+      containers:
+      - name: whisper-api
+        image: whisperacr.azurecr.io/whisper-api:latest
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+      nodeSelector:
+        "kubernetes.io/arch": amd64
+        "kubernetes.io/os": linux
